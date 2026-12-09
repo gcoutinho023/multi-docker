@@ -1,0 +1,15 @@
+sudo: required
+services:
+  - docker
+
+before_install:
+  - docker build -t goncalocoutinho/react-test -f ./client/Dockerfile.dev ./client
+
+script:
+  - docker run -e CI=true goncalocoutinho/react-test npm test
+
+after_success:
+  - docker build -t goncalocoutinho/multi-client ./client
+  - docker build -t goncalocoutinho/multi-nginx ./nginx
+  - docker build -t goncalocoutinho/multi-server ./server
+  - docker build -t goncalocoutinho/multi-worker ./worker
