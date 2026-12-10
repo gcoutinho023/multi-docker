@@ -1,23 +1,23 @@
-sudo: required
+language: generic
 services:
   - docker
 
 before_install:
-  - docker build -t goncalocoutinho/react-test -f ./client/Dockerfile.dev ./client
+  - docker build -t gcoutinh023/react-test -f ./client/Dockerfile.dev ./client
 
 script:
-  - docker run -e CI=true goncalocoutinho/react-test npm test
+  - docker run -e CI=true gcoutinh023/react-test npm test
 
 after_success:
-  - docker build -t goncalocoutinho/multi-client ./client
-  - docker build -t goncalocoutinho/multi-nginx ./nginx
-  - docker build -t goncalocoutinho/multi-server ./server
-  - docker build -t goncalocoutinho/multi-worker ./worker
+  - docker build -t gcoutinh023/multi-client ./client
+  - docker build -t gcoutinh023/multi-nginx ./nginx
+  - docker build -t gcoutinh023/multi-server ./server
+  - docker build -t gcoutinh023/multi-worker ./worker
 
   # Log in to the docker CLI
   - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password-stdin
   # Take those images and push them to docker hub
-  - docker push goncalocoutinho/multi-client
-  - docker push goncalocoutinho/multi-nginx 
-  - docker push goncalocoutinho/multi-server
-  - docker push goncalocoutinho/multi-worker
+  - docker push gcoutinh023/multi-client
+  - docker push gcoutinh023/multi-nginx
+  - docker push gcoutinh023/multi-server
+  - docker push gcoutinh023/multi-worker
